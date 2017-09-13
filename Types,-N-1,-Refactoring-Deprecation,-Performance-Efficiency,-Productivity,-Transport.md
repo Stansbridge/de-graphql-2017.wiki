@@ -1,5 +1,3 @@
-# Types, N+1, Refactoring/Deprecation, Performance/Efficiency, Productive Programming, Transport Agnostic
-
 ## Typed representation
 Schema, compile-time type checking against an API
 
