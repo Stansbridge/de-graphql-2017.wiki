@@ -101,7 +101,7 @@ It's worth noting you can't mix input and output types in GraphQL. They have to 
 
 You can see we've also changed our output types to declare that the response will always be a string with `name` and arrays with `members` / `events` fields... otherwise it is perfectly acceptable to return a null value for those fields.
 
-We might query this:
+A query for this would look similar to:
 ```graphql
 query {
   meetup(id: 1) {
