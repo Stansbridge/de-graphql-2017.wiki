@@ -31,8 +31,8 @@ Sits in your stack here...
 UI | GraphQL | Business Logic
 
 and replaces or sits alongside your existing technology...
-UI | REST API / GRAPHQL | Business Logic | Persistance
-UI | REST API | GRAPHQL | Business Logic | Persistance
+>UI | REST API / GRAPHQL / RPC | Business Logic | Persistance
+>UI | GRAPHQL | REST API / RPC | Business Logic | Persistance
 
 
 ## How
