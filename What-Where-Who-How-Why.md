@@ -3,7 +3,9 @@
 Query language for your API
 > It is not a database.
 
-It looks like this... 
+You build a graph of your business domain by creating a schema, your schema is built by defining nodes and how they connect or relate to each other.
+
+A GraphQL query looks like this... 
 ```graphql
 query {
   example {
@@ -12,10 +14,10 @@ query {
 }
 ```
 
-Reminds us of this...
-```sql
-SELECT `example`.`foo`...
-```
+>Reminds us of this...
+>```sql
+>SELECT `example`.`foo`...
+>```
 
 ## Who
 Written by Facebook, used internally and released to the open source community
@@ -29,17 +31,17 @@ Sits in your stack here...
 UI | GraphQL | Business Logic
 
 and replaces or sits alongside your existing technology...
-UI | REST API / GRAPHQL | Business Logic
+UI | REST API / GRAPHQL | Business Logic | Persistance
+UI | REST API | GRAPHQL | Business Logic | Persistance
 
-and if you need a hand deprecating... it can always sit in front of your existing technology
-UI | GRAPHQL | REST API | Business Logic
 
 ## How
 GraphQL: Javascript, PHP, Go, Java etc...
 Consumers: Relay, Apollo
 
 Expose a schema...
-... As GraphQL (or as JSON)
+... As GraphQL 
+>(or as JSON)
 ```graphql
 schema {
   query: Query
