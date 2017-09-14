@@ -36,6 +36,7 @@ and replaces or sits alongside your existing technology...
 
 >UI | GRAPHQL | REST API / RPC | Business Logic | Persistance
 
+It is transport agnostic... you can query a graphql however you please... socket, http, whatever.
 
 ## How
 GraphQL: Javascript, PHP, Go, Java etc...
