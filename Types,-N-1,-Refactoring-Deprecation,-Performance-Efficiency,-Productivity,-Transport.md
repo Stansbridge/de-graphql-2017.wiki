@@ -83,18 +83,23 @@ type Person {
 Sometimes you will want to retrieve data with some criteria... those parameters are typed too...
 
 ```graphql
-type DateRange {
-  from: !String
-  to: !String
+input DateRangeInput {
+  from: String!
+  to: String!
 }
+
 type Meetup {
-  name: String
-  members: [Person]
-  events(range: DateRange): [Event]
+  name: String!
+  members: [Person]!
+  events(range: DateRangeInput): [Event]!
 }
 ```
 
-We have defined a new type, `DateRange` which requires `from` and `to` strings which cannot be null (`!String`). We have exposed a new field on our `Meetup` type which accepts an optional (missing `!`) range parameter. This field returns a list of `Event` type.
+We have defined a new type, an input type `DateRangeInput` which requires `from` and `to` strings which cannot be null (`String!`). We have exposed a new field on our `Meetup` type which accepts an optional (missing `!`) range parameter. This field returns a list of `Event` type.
+
+It's worth noting you can't mix input and output types in GraphQL. They have to be defined separately. You can use your programming language of choice to reduce duplication if an input type for a node has a similar output to the output type.
+
+You can see we've also changed our output types to declare that the response will always be a string with `name` and arrays with `members` / `events` fields... otherwise it is perfectly acceptable to return a null value for those fields.
 
 We might query this:
 ```graphql
