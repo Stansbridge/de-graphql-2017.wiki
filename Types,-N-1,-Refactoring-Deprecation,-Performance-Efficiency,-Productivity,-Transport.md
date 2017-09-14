@@ -59,16 +59,55 @@ query {
 }
 ```
 
+## Efficiency
+When you work against a REST API you get all the data for each node on every request. There are some problems with this:
 
+What if, you only need a few attributes in the returned payload?
+What if, (as a developer of an API consumed by others) you want to know which attributes no one is using?
 
-## Efficiency/Performance
-Perspective from mobile developer. 
+With GraphQL these are no longer problems to deal with. You ask and get exactly what you need and because of this you can easily analyze incoming requests to determine which attributes are not of use.
 
 ## Refactoring/Deprecation
-API deprecation and other annotations. Endpoint documentation self describing: GraphiQL.
+The GraphQL specification defines directives that are described in the schema as a method of deprecating attributes and nodes.
+
+```graphql
+type Person {
+  name: String @deprecated(reason: "We will be splitting name into firstName and lastName fields.")
+  firstName: String
+  lastName: String
+  meetups: [Meetup]
+}
+```
+
+## Parameters
+Sometimes you will want to retrieve data with some criteria... those parameters are typed too...
+
+```graphql
+type DateRange {
+  from: !String
+  to: !String
+}
+type Meetup {
+  name: String
+  members: [Person]
+  events(range: DateRange): [Event]
+}
+```
+
+We have defined a new type, `DateRange` which requires `from` and `to` strings which cannot be null (`!String`). We have exposed a new field on our `Meetup` type which accepts an optional (missing `!`) range parameter. This field returns a list of `Event` type.
+
+We might query this:
+```graphql
+query {
+  meetup(id: 1) {
+    events(range: { from: "2017-11-18", to: "2017-12-05" }) {
+      date
+      title
+      description
+    }
+  }
+}
+```
 
 ## Productive Programming
-Schema provides all the utility a developer needs to consume the API. Requests don't need to be chained, if you build a REST API you make the decision: Simple or Useful?
-
-## Transport Agnostic
-raw socket, http
+Schema provides all the utility a developer needs to consume the API, it is self documenting and can be parsed by tools to improve the experience of working with the technology. There is a utility available called "GraphiQL", this consumes any GraphQL schema and will expose a lovely web based UI to experiment with.
